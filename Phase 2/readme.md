@@ -1,6 +1,6 @@
-# Phase 2 — Power Platform Foundations: Dataverse & Power Apps
+# Phase 2 — Integration and Automation: Dataverse, Power Apps & Power Automate
 
-Hands-on lab manuals and companion data for Phase 2 of the *Microsoft Data & AI Readiness with Copilot* program. Phase 2 builds the governed data layer in **Microsoft Dataverse** and then puts a **Power Apps canvas app** on top of it.
+Hands-on lab manuals and companion data for Phase 2 of the *Microsoft Data & AI Readiness with Copilot* program. Phase 2 builds the governed data layer in **Microsoft Dataverse**, puts a **Power Apps canvas app** on top of it, and then automates the process with **Power Automate**, **AI Builder** and **connectors**.
 
 ## 📂 Day-wise Structure
 
@@ -8,6 +8,7 @@ Hands-on lab manuals and companion data for Phase 2 of the *Microsoft Data & AI 
 | :--- | :--- | :--- | :--- | :--- |
 | **Day 1** | **Microsoft Dataverse** — Supplier Issue Management | [Lab 1 — Dataverse](Day%201%20-%20Dataverse/Lab_1_Dataverse.md) | [Lab_1_Data.xlsx](Day%201%20-%20Dataverse/Lab_1_Data.xlsx) | 3 – 3.5 hrs |
 | **Day 2** | **Power Apps** — Employee Leave Management canvas app | [Lab 2 — Power Apps](Day%202%20-%20Power%20Apps/Lab_2_Power_Apps.md) | [Lab_2_Data.xlsx](Day%202%20-%20Power%20Apps/Lab_2_Data.xlsx) | 3 – 3.5 hrs |
+| **Day 3** | **Power Automate** — Invoice intake: approvals, error handling, AI Builder and connectors | [Lab A — Power Automate](Day%203%20-%20Power%20Automate/Lab_3A_Power_Automate.md)<br>[Lab B — AI Builder & Connectors](Day%203%20-%20Power%20Automate/Lab_3B_AI_Builder_and_Connectors.md) | — (you create the data in the lab) | Lab A: ~3 hrs + 45 min demos<br>Lab B: ~3 hrs |
 
 ```text
 Phase 2/
@@ -16,9 +17,13 @@ Phase 2/
 │   ├── Lab_1_Dataverse.md
 │   ├── Lab_1_Data.xlsx
 │   └── images/
-└── Day 2 - Power Apps/
-    ├── Lab_2_Power_Apps.md
-    ├── Lab_2_Data.xlsx
+├── Day 2 - Power Apps/
+│   ├── Lab_2_Power_Apps.md
+│   ├── Lab_2_Data.xlsx
+│   └── images/
+└── Day 3 - Power Automate/
+    ├── Lab_3A_Power_Automate.md
+    ├── Lab_3B_AI_Builder_and_Connectors.md
     └── images/
 ```
 
@@ -65,18 +70,67 @@ Phase 2/
 | F | Responsive design, publishing and sharing |
 | G | Test the app and record evidence |
 
+## 🗓️ Day 3 — Power Automate
+
+**Scenario:** Invoice intake — an invoice row in Dataverse starts an approval, and AI reads invoices that arrive as PDFs.
+
+### Lab A — Power Automate
+
+**What you build**
+- A solution (*Invoice Automation Lab*) with its own publisher (prefix *inv*)
+- An **Invoice** table with vendor, currency, total and an **Approval Status** choice
+- **INV - Invoice Approval**: a cloud flow that starts when an invoice is created, asks a manager to approve anything above a limit, and writes **Approved** or **Rejected** back with an expression
+- A second flow with **Try / Catch** scopes, *run after* settings and a retry policy
+- Instructor demos: **Run a prompt** in a flow, a Copilot Studio agent calling a flow, and desktop flows (RPA)
+
+**Lab parts**
+
+| Part | Topic |
+| :--- | :--- |
+| 1 | Create a publisher and a solution |
+| 2 | Create the Invoice table and its columns |
+| 3 | Put the new columns on the form |
+| 4 | Build the approval flow (trigger, variable, condition, approval, expression) |
+| 5 | Test the flow end to end |
+| 6 | Error handling: Try / Catch, run after, retry policy |
+| 7 | AI and agents in flows (instructor demo) |
+| 8 | Desktop flows (instructor demo) |
+
+### Lab B — AI Builder & Connectors
+
+Builds on the **Invoice** table and approval flow from Lab A (finish Lab A Parts 1–5 first).
+
+**What you build**
+- **INV - Read Invoice PDF**: a flow that reads an invoice PDF from OneDrive with the prebuilt AI Builder invoice model and adds it to Dataverse
+- An AI prompt that picks a spend category, used in a flow and (optionally) a canvas app
+- An **Exchange Rates** custom connector that converts invoice totals to USD
+- A walk-through of data policies (DLP) and licensing, and an export of the finished solution
+
+**Lab parts**
+
+| Part | Topic |
+| :--- | :--- |
+| 1 | AI Builder model types |
+| 2 | Read an invoice PDF in a flow |
+| 3 | A prompt that picks a spend category |
+| 4 | Standard vs premium connectors |
+| 5 | Build a custom connector |
+| 6 | Governance and licensing (data policies, licences) |
+| 7 | Add everything to the solution and export |
+
 ## ✅ Prerequisites
 
 - Access to the training environment with a Dataverse database (provided by the instructor)
 - A Microsoft work or school training account with the **Environment Maker** role
+- For Day 3: **Power Automate Premium** and **Power Apps Premium** licences, and **AI Builder** capacity for Lab B
 - **System Administrator** rights (or instructor support) for the security role steps in Lab 1
 - Two or three approved test user accounts for security and sharing tests
-- The companion workbook for each lab, downloaded from the Day folder
+- The companion workbook for each lab, downloaded from the Day folder (Day 3 has none: you create the invoices in the lab)
 
 ## 📝 How to Use the Lab Manuals
 
 - **Numbered steps** are actions — do them in order. **Bold** text is something you click; *italic* text is something you type exactly.
 - **✓ You should see** lines describe the expected result. If your screen differs, stop and fix it before moving on.
 - **✅ Checkpoint** callouts at the end of each part list what must be true before you continue.
-- Code blocks in Lab 2 contain Power Fx formulas — copy them exactly.
+- Code blocks contain Power Fx formulas (Lab 2) and Power Automate expressions (Day 3) — copy them exactly.
 - Screenshots come from the instructor's environment; your publisher prefix, environment name and business unit will differ.
