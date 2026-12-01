@@ -1,6 +1,6 @@
-# Phase 2 — Integration and Automation: Dataverse, Power Apps & Power Automate
+# Phase 2 — Integration and Automation: Dataverse, Power Apps, Power Automate & Copilot Studio
 
-Hands-on lab manuals and companion data for Phase 2 of the *Microsoft Data & AI Readiness with Copilot* program. Phase 2 builds the governed data layer in **Microsoft Dataverse**, puts a **Power Apps canvas app** on top of it, and then automates the process with **Power Automate**, **AI Builder** and **connectors**.
+Hands-on lab manuals and companion data for Phase 2 of the *Microsoft Data & AI Readiness with Copilot* program. Phase 2 builds the governed data layer in **Microsoft Dataverse**, puts a **Power Apps canvas app** on top of it, automates the process with **Power Automate**, **AI Builder** and **connectors**, and finally puts a **Copilot Studio** agent in front of it all, grounded in knowledge and acting on Dataverse through flows.
 
 ## 📂 Day-wise Structure
 
@@ -9,6 +9,7 @@ Hands-on lab manuals and companion data for Phase 2 of the *Microsoft Data & AI 
 | **Day 1** | **Microsoft Dataverse** — Supplier Issue Management | [Lab 1 — Dataverse](Day%201%20-%20Dataverse/Lab_1_Dataverse.md) | [Lab_1_Data.xlsx](Day%201%20-%20Dataverse/Lab_1_Data.xlsx) | 3 – 3.5 hrs |
 | **Day 2** | **Power Apps** — Employee Leave Management canvas app | [Lab 2 — Power Apps](Day%202%20-%20Power%20Apps/Lab_2_Power_Apps.md) | [Lab_2_Data.xlsx](Day%202%20-%20Power%20Apps/Lab_2_Data.xlsx) | 3 – 3.5 hrs |
 | **Day 3** | **Power Automate** — Invoice intake: approvals, error handling, AI Builder and connectors | [Lab A — Power Automate](Day%203%20-%20Power%20Automate/Lab_3A_Power_Automate.md)<br>[Lab B — AI Builder & Connectors](Day%203%20-%20Power%20Automate/Lab_3B_AI_Builder_and_Connectors.md) | — (you create the data in the lab) | Lab A: ~3 hrs + 45 min demos<br>Lab B: ~3 hrs |
+| **Day 4** | **Copilot Studio** — Internal support agent with Dataverse and Power Automate | [Lab 4 — Copilot Studio with Dataverse Integration](Day%204%20-%20Copilot%20Studio%20Integration/Lab_4_Copilot_Studio_Dataverse.md) | — (you create the data in the lab) | ~3 hrs |
 
 ```text
 Phase 2/
@@ -21,9 +22,12 @@ Phase 2/
 │   ├── Lab_2_Power_Apps.md
 │   ├── Lab_2_Data.xlsx
 │   └── images/
-└── Day 3 - Power Automate/
-    ├── Lab_3A_Power_Automate.md
-    ├── Lab_3B_AI_Builder_and_Connectors.md
+├── Day 3 - Power Automate/
+│   ├── Lab_3A_Power_Automate.md
+│   ├── Lab_3B_AI_Builder_and_Connectors.md
+│   └── images/
+└── Day 4 - Copilot Studio Integration/
+    ├── Lab_4_Copilot_Studio_Dataverse.md
     └── images/
 ```
 
@@ -118,10 +122,39 @@ Builds on the **Invoice** table and approval flow from Lab A (finish Lab A Parts
 | 6 | Governance and licensing (data policies, licences) |
 | 7 | Add everything to the solution and export |
 
+## 🗓️ Day 4 — Copilot Studio
+
+**Scenario:** Internal support agent — answers IT and policy questions from approved knowledge and submits access requests that a manager approves.
+
+**What you build**
+- An **Internal Support Agent** in Copilot Studio, grounded in an uploaded knowledge file
+- A solution (*Internal Support Agent Lab*, prefix *trn*) with an **IT Request** Dataverse table
+- An **Access Request** topic that tells information requests from action requests and collects the details it needs
+- A Dataverse **List rows** tool that finds existing requests before creating a new one
+- **Submit IT Access Request**: a flow the agent calls, which only reports success when the row is created
+- **Process IT Access Approval**: a flow that sends each request to a manager and writes the decision back
+- Escalation to a human, publishing to a channel, and a test plan for success, failure and escalation paths
+
+**Lab parts**
+
+| Part | Topic |
+| :--- | :--- |
+| Setup | Create the agent, the solution and the IT Request table |
+| 1 | Configure knowledge |
+| 2 | Define the topic and collect information |
+| 3 | Add a tool to retrieve business records |
+| 4 | Flow 1: a controlled action |
+| 5 | Flow 2: human approval |
+| 6 | Permissions and human escalation |
+| 7 | Publish, embed and API tool |
+| 8 | Testing |
+| 9 | Patterns: skills, tools and agent-to-agent (A2A) |
+
 ## ✅ Prerequisites
 
 - Access to the training environment with a Dataverse database (provided by the instructor)
 - A Microsoft work or school training account with the **Environment Maker** role
+- For Day 4: a **Copilot Studio** licence in the same environment
 - For Day 3: **Power Automate Premium** and **Power Apps Premium** licences, and **AI Builder** capacity for Lab B
 - **System Administrator** rights (or instructor support) for the security role steps in Lab 1
 - Two or three approved test user accounts for security and sharing tests
