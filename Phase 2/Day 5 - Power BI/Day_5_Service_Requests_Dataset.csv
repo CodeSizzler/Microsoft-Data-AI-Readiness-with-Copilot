@@ -1,0 +1,25 @@
+RequestID,CreatedDate,Category,Priority,Team,Owner,Status,ResolvedDate,SLABreached,ResolutionDays
+SR-1001,2026-09-01,Access,High,Team Alpha,Maya Singh,Closed,2026-09-02,Yes,1
+SR-1002,2026-09-02,Billing,Medium,Team Beta,Arjun Mehta,Closed,2026-09-06,No,4
+SR-1003,2026-09-03,Technical,High,Team Alpha,Maya Singh,Open,,Yes,20
+SR-1004,2026-09-04,Account,Low,Team Gamma,Noah Gill,Closed,2026-09-05,No,1
+SR-1005,2026-09-05,Technical,Critical,Team Beta,Arjun Mehta,In Progress,,Yes,18
+SR-1006,2026-09-06,Billing,High,Team Beta,Priya Shah,Closed,2026-09-08,No,2
+SR-1007,2026-09-07,Access,Medium,Team Alpha,Maya Singh,Closed,2026-09-12,No,5
+SR-1008,2026-09-08,Technical,High,Team Gamma,Noah Gill,Open,,Yes,15
+SR-1009,2026-09-09,Account,Medium,Team Gamma,Noah Gill,Closed,2026-09-11,No,2
+SR-1010,2026-09-10,Billing,Critical,Team Beta,Priya Shah,In Progress,,Yes,13
+SR-1011,2026-09-11,Access,Low,Team Alpha,Maya Singh,Closed,2026-09-12,No,1
+SR-1012,2026-09-12,Technical,Medium,Team Alpha,Maya Singh,Closed,2026-09-19,No,7
+SR-1013,2026-09-13,Billing,High,Team Beta,Arjun Mehta,Open,,Yes,10
+SR-1014,2026-09-14,Account,High,Team Gamma,Noah Gill,Closed,2026-09-16,No,2
+SR-1015,2026-09-15,Technical,Critical,Team Beta,Priya Shah,Open,,Yes,8
+SR-1016,2026-09-16,Access,Medium,Team Alpha,Maya Singh,Closed,2026-09-20,No,4
+SR-1017,2026-09-17,Billing,Low,Team Beta,Arjun Mehta,Closed,2026-09-18,No,1
+SR-1018,2026-09-18,Technical,High,Team Gamma,Noah Gill,In Progress,,Yes,6
+SR-1019,2026-09-19,Account,Medium,Team Gamma,Noah Gill,Open,,Yes,4
+SR-1020,2026-09-20,Billing,Critical,Team Beta,Priya Shah,Closed,2026-09-27,Yes,7
+SR-1021,2026-09-21,Access,High,Team Alpha,Maya Singh,Open,,Yes,3
+SR-1022,2026-09-22,Technical,Medium,Team Gamma,Noah Gill,Closed,2026-09-26,No,4
+SR-1023,2026-09-23,Billing,High,Team Beta,Arjun Mehta,In Progress,,Yes,2
+SR-1024,2026-09-24,Account,Low,Team Gamma,Noah Gill,Closed,2026-09-25,No,1
